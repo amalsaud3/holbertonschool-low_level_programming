@@ -27,3 +27,6 @@ The pointer arithmetic leaves the object's lifetime/bounds. The allocator only g
 
 ## Suggested fix (optional)
 Allocate enough space: `malloc(2 * sizeof(int))`, or only use `number[0]`.
+
+## Why a segfault is deterministic
+A segmentation fault is not random. The CPU raises it when an access touches an address with no valid page mapping (or wrong permissions). Given the same address and the same page table, the result is always the same. Here the address P + 4 lies in a mapped heap page, so no fault occurs. Writing far beyond the heap, or through a corrupted pointer, would fault every time.
