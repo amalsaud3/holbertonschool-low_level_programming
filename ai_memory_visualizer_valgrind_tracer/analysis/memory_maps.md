@@ -101,3 +101,4 @@ printf("Alias value: %d\n", *alias);
 
 **Correction:** I changed the maps so that after `free` both pointers still show 0xC000, marked dangling, and I described `crash_example` as an invalid write that may or may not crash.
 
+**Verification:** I ran `./programs/crash_example; echo $?` and it printed `0`: no segmentation fault, even though `number[1] = 25` writes outside the 4-byte block. This confirms the AI's claim that it crashes was wrong.
