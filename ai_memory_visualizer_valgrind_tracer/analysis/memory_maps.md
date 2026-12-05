@@ -120,3 +120,13 @@ I used an AI tool to draft memory maps and interpret Valgrind output, then compa
 
 ## How AI Was Used
 I used an AI tool to draft memory maps and interpret Valgrind output, then compared each claim with the code and my own runs. I treated its output as a hypothesis, not as authority.
+
+## Ownership Summary
+- `aliasing_example`: `first` owns the heap block and must free it exactly once. `alias` is a non-owning copy of the address. After `free(first)`, both are dangling.
+- `crash_example`: `number` owns the 4-byte block and frees it correctly. The bug is the write past its end, not ownership.
+- `heap_example`: `numbers` owns the 40-byte block, but `free` is never called. The owner is destroyed at return, so the block is leaked.
+- `stack_example`: no heap memory. `value` lives in `main`'s stack frame and ends when `main` returns.
+- Stack memory never survives function return: every local variable above ends at `return`.
+
+## How AI Was Used
+I used an AI tool to draft memory maps and interpret Valgrind output, then compared each claim with the code and my own runs. I treated its output as a hypothesis, not as authority.
