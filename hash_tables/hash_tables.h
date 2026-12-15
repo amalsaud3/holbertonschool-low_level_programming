@@ -5,9 +5,9 @@
 
 /**
  * struct hash_node_s - Node of a hash table
- * @key: key of the node
- * @value: value stored in the node
- * @next: pointer to the next node
+ * @key: key
+ * @value: value associated with the key
+ * @next: next node in the list
  */
 typedef struct hash_node_s
 {
@@ -17,9 +17,9 @@ typedef struct hash_node_s
 } hash_node_t;
 
 /**
- * struct hash_table_s - Hash table
+ * struct hash_table_s - Hash table structure
  * @size: size of the array
- * @array: array of pointers to nodes
+ * @array: array of hash nodes
  */
 typedef struct hash_table_s
 {
